@@ -1,0 +1,39 @@
+export CUDA_VISIBLE_DEVICES=2
+
+python run_complete.py \
+  --task_name long_term_forecast \
+  --is_training 1 \
+  --is_pretraining 0 \
+  --is_diffusion 1 \
+  --root_path ./dataset/long_term_forecast/electricity/ \
+  --data_path electricity.csv \
+  --model_id ECL_168_192 \
+  --model KoopDiff \
+  --data custom \
+  --features M \
+  --seq_len 168 \
+  --label_len 48 \
+  --pred_len 192 \
+  --patch_len 24 \
+  --stride 12 \
+  --padding 12 \
+  --d_model 128 \
+  --d_ff 1024 \
+  --n_heads 8 \
+  --e_layers 2 \
+  --d_layers 1 \
+  --des 'KoopDiff_Phase2' \
+  --train_epochs 50 \
+  --patience 10 \
+  --learning_rate 0.005 \
+  --lradj 'type1' \
+  --factor 3 \
+  --batch_size 32 \
+  --seed 2023 \
+  --clamp_min -3.0 \
+  --clamp_max 3.0 \
+  --itr 1 \
+  --tau 0.05 \
+  --use_simple_scaling 1 \
+  --scale_mode 'global' \
+  --koopdiff_setting ''
