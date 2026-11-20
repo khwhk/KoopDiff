@@ -70,11 +70,11 @@ bash ./scripts/long_term_forecast/ETT_script/etth1.sh
 
 ## 🏆 Acknowledgements
 
-We thank [Time Series Library](https://github.com/thuml/Time-Series-Library) and [Koopa](https://github.com/thuml/Koopa) for their valuable resources. The README layout is inspired by [SimDiff](https://github.com/Dear-Sloth/SimDiff).
+We thank [Time Series Library](https://github.com/thuml/Time-Series-Library) and [Koopa](https://github.com/thuml/Koopa) for their valuable resources.
 
 ## ✍️ Citation
 
-If you find this work useful, please cite:
+If you use our work or are inspired by our work, please consider cite us:
 
 ```bibtex
 @inproceedings{wang2026koopman,
