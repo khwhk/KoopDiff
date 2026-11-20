@@ -8,3 +8,9 @@ einops==0.8.1
 sympy==1.13.3
 reformer-pytorch==1.4.4
 local-attention==1.11.2
+tqdm==4.67.1
+sktime==0.29.1
+datasets==3.1.0
+huggingface-hub==0.36.0
+patool==1.12
+properscoring==0.1

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use KoopDiff, please cite the accompanying CIKM 2026 paper."
+title: "KoopDiff: Koopman-Guided Diffusion for Probabilistic Time Series Forecasting"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Haokai
+  - family-names: Fang
+    given-names: Chang
+  - family-names: Zhou
+    given-names: Wangqiu
+  - family-names: Wang
+    given-names: Yufan
+  - family-names: Song
+    given-names: Qi
+repository-code: "https://github.com/khwhk/KoopDiff"
+preferred-citation:
+  type: conference-paper
+  title: "Koopman-Guided Diffusion for Probabilistic Time Series Forecasting"
+  authors:
+    - family-names: Wang
+      given-names: Haokai
+    - family-names: Fang
+      given-names: Chang
+    - family-names: Zhou
+      given-names: Wangqiu
+    - family-names: Wang
+      given-names: Yufan
+    - family-names: Song
+      given-names: Qi
+  collection-title: "Proceedings of the 35th ACM International Conference on Information and Knowledge Management"
+  start: 4808
+  end: 4819
+  year: 2026
+  doi: "10.1145/3799682.3841028"
+  url: "https://doi.org/10.1145/3799682.3841028"
