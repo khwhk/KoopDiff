@@ -53,7 +53,7 @@ You can train and test the model using the provided shell scripts. The training 
 **Step 1: Pre-training**
 
 ```bash
-bash ./scripts/long_term_forecast/ETT_script/pretrain_ETTh1.sh
+bash ./scripts/long_term_forecast/ETT_script/KoopDiff_ETTh1_pretrain.sh
 ```
 
 *Note:* After pre-training finishes, it will generate a specific setting name (e.g., `long_term_forecast_ETTh1_168_192_Phase1_KoopDiff...`).
@@ -63,7 +63,7 @@ bash ./scripts/long_term_forecast/ETT_script/pretrain_ETTh1.sh
 Run the diffusion script after pre-training. It uses the checkpoint from Step 1 with the default settings.
 
 ```bash
-bash ./scripts/long_term_forecast/ETT_script/etth1.sh
+bash ./scripts/long_term_forecast/ETT_script/KoopDiff_ETTh1.sh
 ```
 
 *Note:* KoopDiff's diffusion evaluation requires CUDA. The scripts use GPU 0 by default. Set `CUDA_VISIBLE_DEVICES` to select another GPU, or pass `--koopdiff_setting` if you changed the pre-training setting. Scripts for the other datasets are provided in [`scripts/long_term_forecast/`](scripts/long_term_forecast/).
