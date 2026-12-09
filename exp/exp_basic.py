@@ -1,5 +1,5 @@
 import torch
-from models import DLinear, KoopDiff, iTransformer
+from models import DLinear, KoopDiff, NLinear, PatchTST, TSMixer, iTransformer
 
 
 class Exp_Basic(object):
@@ -9,6 +9,9 @@ class Exp_Basic(object):
             'KoopDiff': KoopDiff,
             'DLinear': DLinear,
             'iTransformer': iTransformer,
+            'NLinear': NLinear,
+            'PatchTST': PatchTST,
+            'TSMixer': TSMixer,
         }
         if args.model == 'Mamba':
             print('Please make sure you have successfully installed mamba_ssm')

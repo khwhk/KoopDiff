@@ -70,11 +70,11 @@ bash ./scripts/long_term_forecast/ETT_script/etth1.sh
 
 ### 📊 Point Forecasting Baselines
 
-We also provide [DLinear](https://github.com/thuml/Time-Series-Library/blob/main/models/DLinear.py) and [iTransformer](https://github.com/thuml/Time-Series-Library/blob/main/models/iTransformer.py) baselines on ETTh1. Both use a look-back window of 168 and a forecast horizon of 192, and report MSE and MAE.
+Each dataset has scripts for DLinear, NLinear, iTransformer, PatchTST, and TSMixer alongside the KoopDiff scripts. They use a look-back window of 168 and a forecast horizon of 192, and report MSE and MAE.
 
 ```bash
-bash scripts/long_term_forecast/baselines/dlinear_etth1.sh
-bash scripts/long_term_forecast/baselines/itransformer_etth1.sh
+bash scripts/long_term_forecast/ETT_script/PatchTST_ETTh1.sh
+bash scripts/long_term_forecast/Weather_script/TSMixer.sh
 ```
 
 ## 🏆 Acknowledgements
