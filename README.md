@@ -60,13 +60,22 @@ bash ./scripts/long_term_forecast/ETT_script/pretrain_ETTh1.sh
 
 **Step 2: Diffusion Training and Testing**
 
-Open the training script (`./scripts/long_term_forecast/ETT_script/etth1.sh`), fill the generated setting name into the `--koopdiff_setting` argument, and then run:
+Run the diffusion script after pre-training. It uses the checkpoint from Step 1 with the default settings.
 
 ```bash
 bash ./scripts/long_term_forecast/ETT_script/etth1.sh
 ```
 
-*Note:* Set `CUDA_VISIBLE_DEVICES` at the top of both scripts to an available GPU index. Scripts for the other datasets are provided in [`scripts/long_term_forecast/`](scripts/long_term_forecast/).
+*Note:* KoopDiff's diffusion evaluation requires CUDA. The scripts use GPU 0 by default. Set `CUDA_VISIBLE_DEVICES` to select another GPU, or pass `--koopdiff_setting` if you changed the pre-training setting. Scripts for the other datasets are provided in [`scripts/long_term_forecast/`](scripts/long_term_forecast/).
+
+### 📊 Point Forecasting Baselines
+
+We also provide [DLinear](https://github.com/thuml/Time-Series-Library/blob/main/models/DLinear.py) and [iTransformer](https://github.com/thuml/Time-Series-Library/blob/main/models/iTransformer.py) baselines on ETTh1. Both use a look-back window of 168 and a forecast horizon of 192, and report MSE and MAE.
+
+```bash
+bash scripts/long_term_forecast/baselines/dlinear_etth1.sh
+bash scripts/long_term_forecast/baselines/itransformer_etth1.sh
+```
 
 ## 🏆 Acknowledgements
 

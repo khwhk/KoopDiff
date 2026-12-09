@@ -1,4 +1,4 @@
-export CUDA_VISIBLE_DEVICES=3
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES-0}"
 
 python run_complete.py \
   --task_name long_term_forecast \
@@ -36,4 +36,5 @@ python run_complete.py \
   --scale_mode 'channel' \
   --tau 0.0025 \
   --use_simple_scaling 0 \
-  --koopdiff_setting ''
+  --koopdiff_setting 'long_term_forecast_ETTm2_168_192_Phase1_KoopDiff_ETTm2_ftM_sl168_ll48_pl192_dm256_nh8_el2_dl1_df2048_expand2_dc4_fc3_ebtimeF_dtTrue_KoopDiff_Phase1_0' \
+  "$@"

@@ -1,4 +1,4 @@
-export CUDA_VISIBLE_DEVICES=3
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES-0}"
 
 model_name=KoopDiff
 
@@ -28,5 +28,5 @@ python -u run.py \
   --patience 10 \
   --learning_rate 0.001 \
   --batch_size 64 \
-  --itr 1
-
+  --itr 1 \
+  "$@"

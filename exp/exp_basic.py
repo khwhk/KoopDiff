@@ -1,6 +1,5 @@
-import os
 import torch
-from models import KoopDiff
+from models import DLinear, KoopDiff, iTransformer
 
 
 class Exp_Basic(object):
@@ -8,6 +7,8 @@ class Exp_Basic(object):
         self.args = args
         self.model_dict = {
             'KoopDiff': KoopDiff,
+            'DLinear': DLinear,
+            'iTransformer': iTransformer,
         }
         if args.model == 'Mamba':
             print('Please make sure you have successfully installed mamba_ssm')
@@ -22,12 +23,10 @@ class Exp_Basic(object):
         return None
 
     def _acquire_device(self):
-        if self.args.use_gpu and self.args.gpu_type == 'cuda':
-            os.environ["CUDA_VISIBLE_DEVICES"] = str(
-                self.args.gpu) if not self.args.use_multi_gpu else self.args.devices
+        if self.args.use_gpu and self.args.gpu_type == 'cuda' and torch.cuda.is_available():
             device = torch.device('cuda:{}'.format(self.args.gpu))
             print('Use GPU: cuda:{}'.format(self.args.gpu))
-        elif self.args.use_gpu and self.args.gpu_type == 'mps':
+        elif self.args.use_gpu and self.args.gpu_type == 'mps' and torch.backends.mps.is_available():
             device = torch.device('mps')
             print('Use GPU: mps')
         else:
