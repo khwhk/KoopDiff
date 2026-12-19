@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://doi.org/10.1145/3799682.3841028"><img src="https://img.shields.io/badge/Paper-CIKM%202026-2563eb?style=flat-square" alt="CIKM 2026 paper"></a>
+  <a href="https://arxiv.org/abs/2612.28221"><img src="https://img.shields.io/badge/arXiv-2612.28221-b31b1b?style=flat-square" alt="arXiv 2612.28221"></a>
   <a href="https://github.com/khwhk/KoopDiff"><img src="https://img.shields.io/badge/Code-KoopDiff-0f766e?style=flat-square&amp;logo=github" alt="KoopDiff code"></a>
 </p>
 
