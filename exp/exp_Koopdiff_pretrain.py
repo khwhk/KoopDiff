@@ -23,7 +23,6 @@ class Exp_KoopDiff_Pretrain(Exp_Long_Term_Forecast):
     def train(self, setting):
         train_data, train_loader = self._get_data(flag='train')
         vali_data, vali_loader = self._get_data(flag='val')
-        test_data, test_loader = self._get_data(flag='test') 
 
         path = os.path.join(self.args.checkpoints, setting)
         if not os.path.exists(path):
@@ -143,10 +142,9 @@ class Exp_KoopDiff_Pretrain(Exp_Long_Term_Forecast):
             m_pred_origin_mae = np.average(avg_mae_pred_origin)
             
             vali_loss = self.vali(vali_data, vali_loader, criterion)
-            test_loss = self.vali(test_data, test_loader, criterion)
 
-            self.logger.info("Epoch: {0}, Steps: {1} | Train Total: {2:.7f} (AE:{3:.5f}, K:{4:.5f}, Pred_MSE:{5:.5f}, Pred_MAE:{6:.5f}) | Vali: {7:.7f} Test: {8:.7f}".format(
-                epoch + 1, train_steps, train_loss, m_ae, m_koopman, m_pred_origin, m_pred_origin_mae, vali_loss, test_loss))
+            self.logger.info("Epoch: {0}, Steps: {1} | Train Total: {2:.7f} (AE:{3:.5f}, K:{4:.5f}, Pred_MSE:{5:.5f}, Pred_MAE:{6:.5f}) | Vali: {7:.7f}".format(
+                epoch + 1, train_steps, train_loss, m_ae, m_koopman, m_pred_origin, m_pred_origin_mae, vali_loss))
             
             early_stopping(vali_loss, self.model, path)
             if early_stopping.early_stop:
@@ -236,7 +234,7 @@ class Exp_KoopDiff_Pretrain(Exp_Long_Term_Forecast):
         if not os.path.exists(save_root):
             os.makedirs(save_root)
         
-        for flag in ['train', 'val', 'test']:
+        for flag in ['train', 'val']:
             self.logger.info(f"Processing {flag} dataset...")
             
             dataset, loader = data_provider(self.args, flag) 
@@ -276,52 +274,3 @@ class Exp_KoopDiff_Pretrain(Exp_Long_Term_Forecast):
 
         self.logger.info(f"All KoopDiff latents saved to {save_root}")
         return
-
-    def extract_phase1_x_pred(self, setting):
-        
-        path = os.path.join(self.args.checkpoints, setting)
-        best_model_path = path + '/' + 'checkpoint.pth'
-        if os.path.exists(best_model_path):
-            self.model.load_state_dict(torch.load(best_model_path))
-            print(f"Loaded Phase 1 model from {best_model_path}")
-        else:
-            print("Checkpoint not found! Extraction failed.")
-            return
-
-        self.model.eval()
-        
-
-        _, test_loader = self._get_data(flag='test')
-        
-        collect_x_pred = []
-        
-        with torch.no_grad():
-            for i, (batch_x, batch_y, batch_x_mark, batch_y_mark) in enumerate(test_loader):
-                batch_x = batch_x.float().to(self.device)
-                batch_y = batch_y.float().to(self.device)
-                batch_x_mark = batch_x_mark.float().to(self.device)
-                batch_y_mark = batch_y_mark.float().to(self.device)
-
-                f_dim = -1 if self.args.features == 'MS' else 0
-                real_y = batch_y[:, -self.args.pred_len:, f_dim:]
-
-
-                if self.args.use_amp:
-                    with torch.cuda.amp.autocast():
-                        results = self.model(batch_x, batch_x_mark, real_y, batch_y_mark)
-                else:
-                    results = self.model(batch_x, batch_x_mark, real_y, batch_y_mark)
-
-                x_pred = results['x_pred'] 
-                collect_x_pred.append(x_pred.cpu().numpy())
-
-        final_x_pred = np.concatenate(collect_x_pred, axis=0)
-        
-        save_root = './results/' + setting + '/'
-        if not os.path.exists(save_root):
-            os.makedirs(save_root)
-            
-        save_path = os.path.join(save_root, 'phase1_x_pred.npy')
-        np.save(save_path, final_x_pred)
-        print(f"KoopDiff Phase 1 Prior saved to: {save_path}")
-        print(f"[*] Shape: {final_x_pred.shape}")

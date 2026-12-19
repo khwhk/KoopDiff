@@ -142,6 +142,7 @@ if __name__ == '__main__':
     parser.add_argument('--patch_len', type=int, default=16, help='patch length')
 
 
+    parser.add_argument('--skip_test', action='store_true', help='Skip final testing during tuning')
     args = parser.parse_args()
 
     print("="*50)
@@ -206,9 +207,7 @@ if __name__ == '__main__':
                 print('>>>>>>> generating latents for Diffusion : {} <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<'.format(setting))
 
                 exp.generate_latents(setting)
-                print('>>>>>>> Extracting Phase 1 Observation Prior : {} <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<'.format(setting))
-                exp.extract_phase1_x_pred(setting)
-            else:
+            elif not args.skip_test:
                 print('>>>>>>>testing : {}<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<'.format(setting))
                 exp.test(setting)
             if args.gpu_type == 'mps':

@@ -239,7 +239,7 @@ class Exp_Diffusion(Exp_Basic):
 
             g_mse, g_mae, crps, qice = self._fast_eval(raw_vali_loader, phase1_model)
             
-            self.logger.info(f"Epoch: {epoch+1} | Train Loss: {train_loss:.5f} | Vali Loss: {vali_loss:.5f}")
+            self.logger.info(f"Epoch: {epoch+1} | Train Loss: {train_loss:.5f} | Vali Loss: {vali_loss:.5f} | Validation CRPS (up to 2 batches): {crps:.5f}")
             self.logger.info(f"    --> Time: {time.time()-epoch_time:.2f}s")
 
             early_stopping(crps, self.model, path)
@@ -249,7 +249,8 @@ class Exp_Diffusion(Exp_Basic):
             
             adjust_learning_rate(model_optim, epoch + 1, self.args)
 
-            torch.save(self.model.state_dict(), path + '/checkpoint.pth')
+        best_path = os.path.join(path, 'checkpoint.pth')
+        self.model.load_state_dict(torch.load(best_path, map_location=self.device))
 
         return self.model
 

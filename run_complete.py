@@ -92,6 +92,7 @@ def main():
     
     parser.add_argument('--tau', type=float, default=1.0)
 
+    parser.add_argument('--skip_test', action='store_true', help='Skip final testing during tuning')
     args = parser.parse_args()
 
     fix_seed = args.seed
@@ -160,8 +161,9 @@ def main():
             print(f">>> Train Diffusion: {diffusion_setting}")
             exp_diff.train(diffusion_setting)
         
-        print(f">>> Test Integrated Model (Probabilistic Inference)")
-        exp_diff.test(diffusion_setting)
+        if not args.skip_test:
+            print(">>> Test Integrated Model (Probabilistic Inference)")
+            exp_diff.test(diffusion_setting)
     else:
         print("\n" + "="*20 + " Skip Phase 2 (Diffusion) " + "="*20)
 

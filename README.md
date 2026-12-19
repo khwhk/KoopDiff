@@ -49,6 +49,8 @@ unzip dataset.zip
 
 ### ▶️ Running the Training and Inference
 
+For hyperparameter tuning, append `--skip_test` to the training commands. Pre-training and point forecasting use validation loss for early stopping. Diffusion uses validation CRPS estimated from up to two batches per epoch. Once the settings are fixed, run the diffusion or point forecasting script with `--is_training 0` to evaluate the saved checkpoint.
+
 You can train and test the model using the provided shell scripts. The training process consists of two phases. For KoopDiff on the ETTh1 dataset, execute the following commands:
 
 **Step 1: Pre-training**
